@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# Keystroke-saver for pbcopy. Not an alias since I want it available in various non-interactive contexts.
+
+pbcopy "$@"
