@@ -23,8 +23,8 @@ def string_to_set(string):
 	return set_
 
 lowers = "abcdefghijklmnopqrstuvwxyz"
-uppers = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-numbers = "0123456789"
+uppers = "ABCDEFGHIJKLMNPQRSTUVWXYZ"
+numbers = "123456789"
 specials = "!@#$%^&"
 choices = lowers + uppers + numbers + specials
 

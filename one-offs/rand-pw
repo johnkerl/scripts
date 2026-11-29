@@ -12,7 +12,7 @@
 import sys, random, re
 
 # ================================================================
-choices = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$&!."
+choices = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNPQRSTUVWXYZ123456789#$&!."
 
 lower_regex = ".*[a-z].*"
 upper_regex = ".*[A-Z].*"
