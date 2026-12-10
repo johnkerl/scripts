@@ -4,7 +4,12 @@
 # John Kerl
 # 2012-02-22
 # Prints {count} words of {length} characters each, with characters selected
-# uniformly randomly from uppercase A-Z, lowercase a-z, and 0-9.
+# uniformly randomly from lowercase letters, uppercase letters, digits, and the
+# symbols !@#$%^& -- filtered to have at least two characters from each of those
+# four sets (so length must be at least 8).
+#
+# Characters easily confused with one another are excluded on purpose: uppercase I and O,
+# lowercase l, and the digits 0 and 1.
 # ================================================================
 
 import sys
@@ -22,9 +27,9 @@ def string_to_set(string):
 		set_.add(char)
 	return set_
 
-lowers = "abcdefghijklmnopqrstuvwxyz"
-uppers = "ABCDEFGHIJKLMNPQRSTUVWXYZ"
-numbers = "123456789"
+lowers = "abcdefghijkmnopqrstuvwxyz"
+uppers = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+numbers = "23456789"
 specials = "!@#$%^&"
 choices = lowers + uppers + numbers + specials
 
@@ -34,8 +39,8 @@ number_set  = string_to_set(numbers)
 special_set = string_to_set(specials)
 
 def generate(length):
-	tries  = 100
-	for i in range(0, length):
+	tries  = 10000
+	for i in range(0, tries):
 		word = generate_candidate(length)
 		if accept(word):
 			return word

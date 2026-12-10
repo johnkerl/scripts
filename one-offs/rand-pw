@@ -4,20 +4,22 @@
 # John Kerl
 # 2012-02-22
 # Prints {count} words of {length} characters each, with characters selected
-# uniformly randomly from uppercase A-Z, lowercase a-z, 0-9, and some symbols
-# -- then, filtered to have at least one character from each of those four
-# sets.
+# uniformly randomly from lowercase letters, uppercase letters, digits, and the symbols #$&!.
+# -- then, filtered to have at least one character from each of those four sets.
+#
+# Characters easily confused with one another are excluded on purpose: uppercase I and O,
+# lowercase l, and the digits 0 and 1.
 # ================================================================
 
 import sys, random, re
 
 # ================================================================
-choices = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNPQRSTUVWXYZ123456789#$&!."
+choices = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789#$&!."
 
 lower_regex = ".*[a-z].*"
 upper_regex = ".*[A-Z].*"
-numer_regex = ".*[0-9].*"
-specl_regex = ".*[#$!.].*"
+numer_regex = ".*[2-9].*"
+specl_regex = ".*[#$&!.].*"
 
 # ----------------------------------------------------------------
 def usage():
