@@ -10,21 +10,46 @@ $VERBOSE=nil
 # Compare to "each", which runs the command and sleeps n seconds: this one
 # accounts for the command's execution time and sleeps for n minus that.
 #
+# With the optional -c flag (before the delay), the screen is cleared and the
+# command is printed before each run of the command.
+#
 # Examples:
 # peach 20 df -h .
+# peach -c 20 df -h .
 # peach  1 'ls -lrt | tail; echo ""'
 # ==============================================================================
 
 $us = File.basename($0)
 
+clear_first = false
+if ARGV.length >= 1 && ARGV[0] == '-c'
+   clear_first = true
+   ARGV.shift
+end
+
 if ARGV.length < 2
-   $stderr.puts "Usage: #{$us} {seconds delay} {command to execute}"
+   $stderr.puts "Usage: #{$us} [-c] {seconds delay} {command to execute}"
+   $stderr.puts "-c: Clear the screen and print the command before each run."
    exit(1)
 end
-delay = ARGV.shift.to_f
+delay_string = ARGV.shift
+begin
+   delay = Float(delay_string)
+   raise ArgumentError if delay < 0
+rescue ArgumentError
+   $stderr.puts "#{$us}: delay must be a non-negative number of seconds; got \"#{delay_string}\"."
+   $stderr.puts "Usage: #{$us} [-c] {seconds delay} {command to execute}"
+   exit(1)
+end
 cmd = ARGV.join(' ')
 
 loop do
+
+   if clear_first
+      system('clear')
+      puts cmd
+      $stdout.flush
+   end
 
    t1 = Time::now.to_f
    system(cmd)
