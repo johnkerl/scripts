@@ -3,8 +3,11 @@
 # ================================================================
 # John Kerl
 # 2012-02-22
-# Prints {count} words of {length} characters each, with characters selected
-# uniformly randomly from uppercase A-Z, lowercase a-z, and 0-9.
+# Prints {count} words of {length} characters each, with characters selected randomly from
+# lowercase letters, uppercase letters, and digits -- with digits weighted double; see below.
+#
+# Characters easily confused with one another are excluded on purpose: uppercase I and O,
+# lowercase l, and the digits 0 and 1.
 # ================================================================
 
 import sys
@@ -12,11 +15,13 @@ import random
 
 # ----------------------------------------------------------------
 def usage():
-	print >> sys.stderr, "Usage: %s [length [count]]" % (sys.argv[0])
+	sys.stderr.write("Usage: %s [length [count]]\n" % (sys.argv[0]))
 	sys.exit(1)
 
 # ----------------------------------------------------------------
-choices = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567890123456789"
+# The digits are deliberately listed twice, so that each digit is twice as likely as each
+# letter: digits make up a quarter of the output, rather than about a seventh.
+choices = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ2345678923456789"
 length  = 16
 count   = 1
 
